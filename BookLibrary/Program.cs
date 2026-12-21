@@ -8,6 +8,7 @@ while (true)
     Console.WriteLine("3 Lend Book");
     Console.WriteLine("4 Return Book");
     Console.WriteLine("5 edit Book");
+    Console.WriteLine("6 Delete Book");
     Console.WriteLine("0 Exit");
     string input = Console.ReadLine();
     if (input == "0") break;
@@ -74,6 +75,20 @@ while (true)
                 string newAuthor = Console.ReadLine();
                 book.Author = newAuthor;
             }
+        }
+        else
+        {
+            Console.WriteLine("This book isn't from our library.");
+        }
+    }
+    else if (input == "6")
+    {
+        Console.WriteLine("what book would you like to delete?");
+        string bookName = Console.ReadLine();
+        var book = books.FirstOrDefault(b => b.Name.Equals(bookName, StringComparison.OrdinalIgnoreCase));
+        if (book != null)
+        {
+            books.Remove(book);
         }
         else
         {
