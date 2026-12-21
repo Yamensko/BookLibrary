@@ -14,13 +14,15 @@ while (true)
     {
         Console.WriteLine("what would you like to add?");
         string name = Console.ReadLine();
-        books.Add(new Book { Name = name });
+        Console.WriteLine("Book Author?");
+        string author = Console.ReadLine();
+        books.Add(new Book {Name = name, Author = author });
     }
     else if (input == "2")
     {
         foreach (Book book in books)
         {
-            Console.WriteLine($"{book.Name} - {(book.IsAvailable ? "Availabe" : "lent")}");
+            Console.WriteLine($"{book.Name} by {book.Author} - {(book.IsAvailable ? "Availabe" : "lent")}");
         }
     }
     else if (input == "3")
